@@ -257,21 +257,22 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ");
     line-height: var(--sua-leading-small);
     text-align: left;
     text-wrap: pretty;
-    opacity: 0;
-    visibility: hidden;
+    display: none;
     pointer-events: none;
-    transition:
-      opacity var(--sua-motion-duration) ease,
-      visibility var(--sua-motion-duration) step-end;
   }
 
   footer a:hover::after,
   footer a:focus-visible::after {
+    display: block;
     opacity: 1;
-    visibility: visible;
-    transition:
-      opacity var(--sua-motion-duration) ease,
-      visibility 0s step-start;
+    transition: opacity var(--sua-motion-duration) ease;
+  }
+
+  @starting-style {
+    footer a:hover::after,
+    footer a:focus-visible::after {
+      opacity: 0;
+    }
   }
 
   footer a:hover {
@@ -285,7 +286,8 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ");
   }
 
   @media (prefers-reduced-motion: reduce) {
-    footer a::after {
+    footer a:hover::after,
+    footer a:focus-visible::after {
       transition: none;
     }
   }
