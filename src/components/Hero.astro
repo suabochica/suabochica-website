@@ -136,6 +136,7 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ");
         }
         <div class="preferences">
           <Button id="open-commands" type="button" variant="outline" size="small" aria-controls="command-palette">
+            <Icon name="slash-square" />
             {currentLocale === 'en' ? 'Commands ⌘/Ctrl + K' : 'Comandos ⌘/Ctrl + K'}
           </Button>
           <ThemeSwitch />

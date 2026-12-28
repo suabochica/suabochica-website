@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Dropdown } from 'suabochica-design-system';
+import { ThemeSelector as DesignSystemThemeSelector, type ThemePreference } from 'suabochica-design-system';
 
-type Theme = 'light' | 'dark' | 'system';
 const STORAGE_KEY = 'theme-preference';
 
-function readPreference(): Theme {
+function readPreference(): ThemePreference {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === 'light' || stored === 'dark' || stored === 'system') return stored;
@@ -15,8 +14,9 @@ function readPreference(): Theme {
 }
 
 export default function ThemeSelector({ isEnglish }: { isEnglish: boolean }) {
-  const [theme, setTheme] = useState<Theme>('system');
+  const [theme, setTheme] = useState<ThemePreference>('system');
 
+  // Read saved preference and sync on mount and across tabs
   useEffect(() => {
     function syncPreference() {
       const preference = readPreference();
@@ -31,8 +31,7 @@ export default function ThemeSelector({ isEnglish }: { isEnglish: boolean }) {
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
-  function changeTheme(value: string) {
-    if (value !== 'system' && value !== 'light' && value !== 'dark') return;
+  function changeTheme(value: ThemePreference) {
     setTheme(value);
     document.documentElement.dataset.theme = value;
     try {
@@ -43,17 +42,17 @@ export default function ThemeSelector({ isEnglish }: { isEnglish: boolean }) {
   }
 
   return (
-    <Dropdown
-      className="theme-control"
+    <DesignSystemThemeSelector
+      className="sua-site-header__theme theme-control"
       label={isEnglish ? 'Theme' : 'Tema'}
       value={theme}
       onChange={changeTheme}
       align="end"
-      options={[
-        { value: 'system', label: isEnglish ? 'System' : 'Sistema', icon: 'computer' },
-        { value: 'light', label: isEnglish ? 'Light' : 'Claro', icon: 'sun-light' },
-        { value: 'dark', label: isEnglish ? 'Dark' : 'Oscuro', icon: 'half-moon' },
-      ]}
+      optionLabels={{
+        system: isEnglish ? 'System' : 'Sistema',
+        light: isEnglish ? 'Light' : 'Claro',
+        dark: isEnglish ? 'Dark' : 'Oscuro',
+      }}
     />
   );
 }
