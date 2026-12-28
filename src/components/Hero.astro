@@ -136,7 +136,7 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ");
         }
         <div class="preferences">
           <Button id="open-commands" type="button" variant="outline" size="small" aria-controls="command-palette">
-            {currentLocale === 'en' ? 'Commands' : 'Comandos'}
+            {currentLocale === 'en' ? 'Commands ⌘/Ctrl + K' : 'Comandos ⌘/Ctrl + K'}
           </Button>
           <ThemeSwitch />
         </div>
@@ -210,6 +210,10 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ");
     block-size: 44px;
     min-block-size: 44px;
     padding-block: 0;
+  }
+
+  .preferences :global(#open-commands) {
+    font-weight: var(--sua-weight-regular);
   }
 
   .preferences :global(.sua-dropdown__label) {
